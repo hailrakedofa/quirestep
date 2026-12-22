@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#173e38"><meta name="description" content="Balance whole chapters across book club meetings; export a printable reading schedule or an all-day calendar. Works offline in one HTML file.">
+<title>Quirestep · Book club reading planner</title><style>:root{color-scheme:light;--bg:#f4f2e9;--paper:#fffdf6;--ink:#172e29;--deep:#153d36;--green:#20664e;--muted:#505e52;--gold:#e7bd75;--rust:#995035;--line:#d4d5c7;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit}button,summary,a,label[for=draftFile]{touch-action:manipulation}button,summary{cursor:pointer}a{color:var(--green);text-underline-offset:.24em}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9c5c24;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1152px,calc(100% - 72px));margin-inline:auto}.skip{position:fixed;top:8px;left:12px;padding:8px 14px;z-index:2;background:white;transform:translateY(-160%)}.skip:focus{transform:none}.mast{border-bottom:1px solid var(--line)}.mast-in{height:68px;display:flex;align-items:center;gap:16px}.mark{color:var(--ink);font:bold 26px/1.1 var(--serif);letter-spacing:-1.15px;display:inline-flex;align-items:center;gap:10px;text-decoration:none}.mark svg{width:34px;height:34px}.mast-rule{display:block;height:17px;width:1px;background:#bdc1b0}.mast-label,.tiny,.eyebrow,.local-tag,.folio,.kicker,.atlas figcaption{font:700 10px/1.4 var(--sans);letter-spacing:.12em}.mast-label,.tiny,.eyebrow,.local-tag{color:var(--muted)}.offline{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:#355044;font-size:12px;font-weight:650}.offline i{width:7px;height:7px;border-radius:100%;background:#307354}.hero{margin-top:24px;background:var(--deep);border-radius:14px;isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .96fr;gap:20px;align-items:center;padding:26px 40px 30px;color:#fbf7e9}.hero-copy{min-width:0}.kicker{margin:0 0 11px;color:#e6c087;display:flex;align-items:center;gap:9px}.dash{width:24px;height:1px;background:var(--gold)}h1,.workhead h2,.book-title,.editor h3,.empty h3{font-family:var(--serif);font-weight:500}h1{font-size:clamp(48px,4.6vw,70px);line-height:.94;letter-spacing:-.062em;margin:0 0 12px}h1 em{color:#e5c895;font-weight:500}.lede{max-width:450px;color:#d7e1d0;font-size:15px;line-height:1.48;margin:0}.atlas{margin:0;max-width:425px;width:100%;justify-self:end}.atlas svg{display:block;width:100%}.atlas figcaption{margin:1px 7px 0;border-top:1px solid #6f8779;padding-top:6px;display:flex;justify-content:space-between;color:#e0dcc0}.atlas figcaption span+span{font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.035em;font-weight:400}.workhead{display:flex;justify-content:space-between;align-items:end;gap:15px;padding:27px 0 14px;scroll-margin-top:12px}.eyebrow{display:block;margin:0 0 3px}.workhead h2{font-size:36px;letter-spacing:-1.65px;line-height:1.1;margin:0}.editlink{font-size:13px;font-weight:680;white-space:nowrap}.workgrid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(280px,1fr);gap:20px;align-items:start}.paper{background:var(--paper);border:1px solid #c8cebe;border-radius:12px}.results{padding:24px 27px 26px;min-width:0}.result-meta,.editor-top,.plot-head,.itinerary-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.folio{color:#79482e;padding-left:9px;border-left:3px solid #b06b41}.saved-state{font-size:11px;font-weight:650;color:var(--muted)}.book-title{font-size:clamp(34px,3.4vw,49px);line-height:1.02;letter-spacing:-.053em;margin:12px 0 6px;overflow-wrap:anywhere}.book-info{margin:0;font-size:13px;color:var(--muted)}.plot{padding:17px 18px 13px;background:#f2f1e5;border:1px solid #d9dbcd;border-radius:8px;margin:19px 0 24px}h4{font-size:15px;line-height:1.25;margin:0;letter-spacing:-.025em}.tiny{font-size:9px;letter-spacing:.10em}.bars{margin:12px 0 0}.barrow{display:grid;grid-template-columns:32px 1fr 62px;gap:10px;align-items:center;margin-bottom:5px}.bar-tag,.bar-num{font-size:11px;font-weight:730;color:#344b3c}.bar-num{text-align:right;white-space:nowrap}.bar-num b{color:#744b35;font-weight:500}.bar-field{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:2px;height:15px;border-left:1px solid #a2ab97;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#d2d7c8 calc(25% - 1px) 25%)}.bar-field i,.bar-field b{display:block;height:5px;width:var(--bar);border-radius:0 4px 4px 0;background:#286c50}.bar-field b{height:3px;background:#a66b45}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.legend span:before{content:"";display:inline-block;width:10px;height:4px;margin-right:5px;background:#286c50;vertical-align:middle}.legend span+span:before{background:#a66b45}.outcome{margin:11px 0 0;padding-top:9px;border-top:1px solid #ced3c2;font-size:12px;line-height:1.45;color:#334d3d}.outcome strong{font-weight:750}.itinerary-head{padding-bottom:10px;border-bottom:1px solid var(--line)}.meeting{border-bottom:1px solid var(--line)}.meeting summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto 12px;gap:11px;align-items:center;padding:13px 0;min-height:52px}.meeting summary::-webkit-details-marker,details#draftTools summary::-webkit-details-marker{display:none}.num{display:grid;place-items:center;width:32px;height:34px;border:1px solid #a9b39e;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,#c0cbb5 3px,#e4e8d9 3px,#e4e8d9 5px,#b6c2ab 5px,#b6c2ab 6px,#e4e8d9 6px);font:bold 13px/1 var(--serif);color:#264d38}.meeting:nth-child(4n+2) .num{filter:sepia(.37)}.meeting:nth-child(4n+3) .num{filter:hue-rotate(30deg)}.meeting .dateline{font-size:13px;line-height:1.35;font-weight:720;display:block}.chapter-range{font-size:12px;color:var(--muted);display:block}.pill{font-size:11px;font-weight:650;color:#32513c;border-radius:4px;padding:3px 7px;background:#e9ecdf;text-align:center;white-space:nowrap}.chev{color:#526353;font-size:14px;transition:transform .18s}.meeting[open] .chev{transform:rotate(90deg)}.chapter-table{list-style:none;margin:0 0 13px 45px;padding:0;border-left:1px solid #b9c2ad}.chapter-table li{padding:3px 0 3px 10px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.chapter-table .cname{color:var(--ink);overflow-wrap:anywhere}.chapter-table .cpage{white-space:nowrap}.exports{padding-top:19px}.actions,.minor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.btn{border:1px solid #aeb9a4;border-radius:6px;padding:7px 10px;min-height:36px;background:transparent;color:#263e2f;font-size:12px;font-weight:680}.btn:hover,.btn:focus-visible{background:#ecefe2}.btn small{font-size:10px;font-weight:500}.mainbtn{background:#1c523e;color:#fffceb;border-color:#1c523e}.mainbtn:hover,.mainbtn:focus-visible{background:#143e30;color:white}.editor{padding:22px;scroll-margin-top:12px}.editor-top{margin-bottom:5px}.local-tag{font-size:8px;letter-spacing:.09em;background:#e5eadd;padding:3px 6px;border-radius:3px;color:#3b563e}.editor h3,.empty h3{font-size:28px;line-height:1.1;letter-spacing:-1px;margin:3px 0 6px}.helper{font-size:12px;line-height:1.4;color:var(--muted);margin:3px 0 0}.intro{margin-bottom:15px}.field{margin-bottom:10px;min-width:0}.field label{display:block;margin-bottom:4px;font-size:12px;font-weight:730}.field input,.field select,.field textarea{display:block;width:100%;min-width:0;border:1px solid #a5b09c;background:#fffef8;color:var(--ink);border-radius:5px;padding:7px 9px;font-size:13px;line-height:1.4}.field [aria-invalid=true]{border:2px solid #9a3327}.field textarea{resize:vertical;min-height:105px;line-height:1.55;font-family:ui-monospace,Consolas,monospace}.field .helper+textarea{margin-top:6px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:11px}.rule{border-top:1px solid var(--line);margin:15px 0}.error,.announce.has-message{border:1px solid #c28770;color:#753321;background:#fcf0e5;border-radius:6px;padding:9px;font-size:13px}.empty p{color:var(--muted)}.empty a,.textbtn{font-size:13px;font-weight:675}#draftTools{border-top:1px solid var(--line);padding-top:9px}#draftTools summary{font-size:12px;font-weight:680;min-height:32px;display:flex;align-items:center;gap:7px}#draftTools summary:before{content:"+";font-size:16px}#draftTools[open] summary:before{content:"−"}.textbtn{background:none;border:0;padding:9px 0;color:var(--green);text-decoration:underline;text-underline-offset:.2em}.announce{max-width:65ch;margin:0}.announce.has-message{background:#e8edde;border-color:#9aa88d;color:#2c4732;margin-top:12px}.foot{margin:24px 0 30px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding-top:11px;color:var(--muted);font-size:12px}.foot strong{font:700 16px var(--serif);color:var(--ink)}.end-mark{margin-left:auto;font:22px var(--serif);color:var(--green)}@media(max-width:800px){.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1.15fr .85fr;padding:24px 21px;gap:2px}.workgrid{grid-template-columns:minmax(0,1.34fr) minmax(243px,1fr);gap:12px}.results{padding:18px}.editor{padding:16px}.plot{padding:12px}.meeting summary{gap:7px;grid-template-columns:30px minmax(0,1fr) auto 10px}.num{width:28px}.chapter-table{margin-left:35px}}
+@media(max-width:660px){.wrap{width:calc(100% - 28px)}.mast-in{height:56px;gap:10px}.mark{font-size:23px}.mark svg{width:30px;height:30px}.mast-label,.mast-rule{display:none}.hero{margin-top:13px;grid-template-columns:minmax(0,1fr) minmax(103px,31%);gap:5px;padding:20px 15px}.hero h1{font-size:48px}.lede{font-size:13px}.atlas figcaption{justify-content:center}.atlas figcaption span+span{display:none}.atlas{align-self:center}.kicker{font-size:9px}.workhead{padding-top:21px}.workhead h2{font-size:30px}.workgrid{grid-template-columns:minmax(0,1fr);gap:13px}.editor{padding:19px}.results{padding:18px}.btn{min-height:42px}.tiny{font-size:8px}.field input,.field select,.field textarea{font-size:16px}.field label,.helper{font-size:13px}.chapter-table li{font-size:13px}.book-title{font-size:36px}.foot{gap:10px;flex-wrap:wrap}.saved-state{max-width:55%;text-align:right}}
+@media(max-width:355px){.wrap{width:calc(100% - 18px)}.hero{grid-template-columns:1fr}.atlas{display:none}.workhead h2{font-size:28px}.results,.editor{padding:14px}.tiny{display:none}.plot{padding:10px}.barrow{grid-template-columns:26px 1fr 54px}.meeting summary{gap:5px}.actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{margin:15mm;size:auto}
+@media print{body{background:white;color:black;font:10pt/1.35 sans-serif}.wrap{width:100%;margin:0}.mast{border-bottom:0}.mast-in{height:auto;margin-bottom:8pt}.mark{font-size:15pt}.mark svg,.mast-rule,.mast-label,.offline,.hero,.workhead,.editor,.foot,.exports,.atlas,.plot,.saved-state,.skip,.announce,.chev{display:none!important}.workgrid,.results,.paper{display:block;padding:0;border:0;border-radius:0;background:white}.result-meta{padding-top:7pt;border-top:1px solid #999}.book-title{font-size:25pt;margin:7pt 0 3pt}.book-info{font-size:10pt;margin-bottom:12pt}.meeting{break-inside:avoid;page-break-inside:avoid}.meeting summary{display:grid;grid-template-columns:25pt 1fr auto;min-height:0;padding:7pt 0}.meeting .num{width:22pt;height:20pt;background:white}.chapter-table{display:block!important;margin:0 0 5pt 36pt}.chapter-table li{padding-block:1pt;font-size:9pt}.itinerary-head{padding-bottom:4pt}.pill{background:none}.end-mark{display:none}.empty{display:block}}
+
+.line-arrow{display:inline-block;position:relative;width:.62em;height:.62em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;margin-left:2px}.line-arrow:after{content:"";position:absolute;right:-1px;top:-1px;width:.78em;height:1.5px;background:currentColor;transform-origin:right top;transform:rotate(-45deg)}.editlink,.returnlink{display:inline-flex;align-items:center;gap:3px;min-height:30px}.returnlink{font-size:12px;font-weight:680;margin-top:8px}.newplan{padding:0;min-height:28px;margin:0 0 10px}.editor .intro{margin-bottom:2px}#newConfirm{border-left:2px solid #ac744c;padding:4px 0 5px 10px;margin:0 0 12px}#results{scroll-margin-top:12px}#results:focus-visible{outline:3px solid #9c5c24;outline-offset:3px}
+@media print{.meeting .num{filter:none!important}.editlink,.returnlink{display:none}}</style></head>
+<body><a href="#desk" class="skip">Skip to reading plan</a>
+<header class="mast"><div class="wrap mast-in"><a class="mark" href="#top" aria-label="Quirestep, top of page"><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#164b40"/><path d="M8 12q6-3 12 2 6-5 12-2v15q-6-2-12 3-6-5-12-3z" fill="none" stroke="#ffe7af" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 14v15m-8-12q3-1 5 1m6 0q3-2 5-1" fill="none" stroke="#ffe7af" stroke-width="1.6" stroke-linecap="round"/></svg>Quirestep</a><span class="mast-rule"></span><span class="mast-label">THE READING DESK</span><span class="offline"><i></i>Works offline</span></div></header>
+<main class="wrap" id="top">
+<section class="hero" aria-labelledby="headline"><div class="hero-copy"><p class="kicker"><span class="dash"></span> FIELD GUIDE &nbsp;/&nbsp; 01</p><h1 id="headline">A fair share<br>of the <em>book.</em></h1><p class="lede">Balance the pages between meetings, without ever stopping in the middle of a chapter.</p></div>
+<figure class="atlas" aria-label="Original illustration of a reading map, a river running across an open book.">
+<svg viewBox="0 0 420 184" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+<defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#c7dfbe" opacity=".14" stroke-width=".8"/></pattern><clipPath id="paper"><path d="M38 39 Q107 22 181 43 L190 136 Q114 117 44 139 Z M185 43 Q253 10 331 24 L354 119 Q272 108 194 136 Z"/></clipPath><pattern id="land" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L8 0" stroke="#415b41" stroke-width=".6" opacity=".26"/></pattern></defs>
+<rect x="0" width="420" height="184" fill="url(#grid)"/>
+<g transform="translate(24 7)"><path d="M34 41Q104 22 182 45Q262 9 334 25L362 128Q279 119 197 147L192 151L184 147Q107 128 42 150Z" fill="#0a2a25" stroke="#93a584"/>
+<path d="M37 37Q110 18 183 43Q260 6 332 23L359 123Q275 112 194 143Q108 122 43 145Z" fill="#dbbf88"/><path d="M40 40Q110 22 183 47Q262 10 331 26M43 141Q111 119 191 140Q277 110 356 120" fill="none" stroke="#8a775b"/>
+<g clip-path="url(#paper)"><path d="M26 17h342v127H26z" fill="#f4e2ac"/><path d="M26 98q46-16 63-51t97-35l98 6q-73 6-87 40t-60 60z" fill="#9ba982"/><path d="M91 149q65-28 87-55t72-20q63 6 104-36l4 87z" fill="#b9c092"/><path d="M11 26h354v134H11z" fill="url(#land)"/>
+<g fill="none" stroke="#778963" stroke-width="1.2" opacity=".84"><path d="M17 86Q64 85 79 55T160 16M17 92Q75 90 86 59T166 19M18 101Q75 95 93 63T172 22M26 111Q79 103 102 68T177 27M86 148Q145 135 170 100T235 79Q279 86 316 60T355 42M101 149Q155 134 178 105T240 86Q282 90 321 68T358 48M115 153Q161 140 185 110T244 93Q289 96 328 74T360 57M133 154Q175 137 195 115T250 101Q294 103 335 82T366 66"/></g>
+<path d="M31 129C70 131 67 92 112 94S163 97 174 77S202 55 231 60S285 51 299 28S323 12 344 14" stroke="#f4dfaa" stroke-width="11" fill="none"/><path d="M31 129C70 131 67 92 112 94S163 97 174 77S202 55 231 60S285 51 299 28S323 12 344 14" stroke="#446e67" stroke-width="6" fill="none"/>
+<path d="M45 55Q83 50 108 72T160 101Q196 132 217 102T260 80Q296 84 322 48" fill="none" stroke="#854628" stroke-width="2" stroke-dasharray="3 4"/><g fill="#9b4b2c" stroke="#f6e6b8" stroke-width="2"><circle cx="69" cy="55" r="4"/><circle cx="142" cy="91" r="4"/><circle cx="244" cy="84" r="4"/><circle cx="316" cy="55" r="4"/></g>
+</g><path d="M182 43l10 95" stroke="#796d4a" stroke-width="2"/><path d="M290 116l3 28 7-7 8 4-5-27z" fill="#a65635"/></g>
+<g stroke="#9faf96" stroke-width="1" fill="none"><path d="M9 19V9h10m382 0h10v10M9 165v10h10m382 0h10v-10"/></g></svg><figcaption><span>PLATE 01</span><span>Reading topography</span></figcaption></figure></section>
+<div class="workhead" id="desk"><div><p class="eyebrow">SCHEDULING WORKSPACE</p><h2>Reading desk</h2></div><a class="editlink" href="#editor" id="jumpEditor">Edit book <span class="line-arrow" aria-hidden="true"></span></a></div>
+<div class="workgrid"><section class="paper results" id="results" tabindex="-1" aria-labelledby="bookTitle">
+<div id="validPlan"><div class="result-meta"><span class="folio">PLAN &nbsp; / &nbsp; 01</span><span class="saved-state" id="saveStatus">On this device</span></div>
+<h3 id="bookTitle" class="book-title"></h3><p class="book-info" id="bookInfo"></p>
+<section class="plot" aria-labelledby="plotTitle"><div class="plot-head"><h4 id="plotTitle">Pages per meeting</h4><span aria-hidden="true" class="tiny">READING LOAD</span></div><div id="bars" class="bars"></div><p id="outcome" class="outcome"></p></section>
+<div class="itinerary-head"><h4>Meeting itinerary</h4><span class="tiny">IN PAGE ORDER</span></div><div id="itinerary"></div>
+<div class="exports"><span class="eyebrow">TAKE YOUR PLAN</span><div class="actions"><button id="ical" class="btn mainbtn" type="button">Save calendar <small>.ics</small></button><button id="txt" class="btn" type="button">Save text <small>.txt</small></button><button id="print" class="btn" type="button">Print plan</button></div></div>
+</div><div class="empty" id="empty" hidden><span class="eyebrow">PLAN ON HOLD</span><h3>One detail to fix.</h3><p id="emptyText"></p><a id="fix" href="#editor">Go to the field <span class="line-arrow" aria-hidden="true"></span></a></div>
+</section><aside class="paper editor" id="editor" aria-labelledby="editorTitle"><div class="editor-top"><span class="eyebrow">THE SETUP</span><span class="local-tag">AUTO-UPDATES</span></div><h3 id="editorTitle">Book &amp; meetings</h3><p class="helper intro">Change any setting. Your plan updates as you type.</p><button type="button" class="textbtn newplan" id="newPlan">Start a blank book</button><div id="newConfirm" hidden><p class="helper">Replace this draft with a blank book? Save a draft first if you need this one.</p><div class="minor-actions"><button type="button" id="blankYes" class="btn">Start blank</button><button type="button" id="blankNo" class="btn">Keep this book</button></div></div>
+<form id="form" novalidate><div class="field"><label for="title">Book title</label><input id="title" maxlength="180" autocomplete="off"></div>
+<div class="formrow"><div class="field"><label for="meetings">Meetings</label><input id="meetings" type="number" min="1" max="24" step="1"></div><div class="field"><label for="cadence">Days apart</label><input id="cadence" type="number" min="1" max="366" step="1"></div></div>
+<div class="field"><label for="date">First meeting</label><input id="date" type="date" min="1000-01-01" max="9999-12-31" aria-describedby="dateTip"><p class="helper" id="dateTip">Read the first assignment before this date.</p></div>
+<div class="rule"></div><div class="field"><label for="mode">Chapter format</label><select id="mode"><option value="lengths">Page counts</option><option value="starts">Start pages from contents</option></select></div>
+<div class="field" id="firstBox"><label for="firstPage">First printed page</label><input id="firstPage" type="number" min="1" max="3000000"></div><div class="field" id="lastBox" hidden><label for="lastPage">Last printed page, inclusive</label><input id="lastPage" type="number" min="1" max="3000000"></div>
+<div class="field"><label for="lines">Chapter list</label><p class="helper" id="formatHelp"></p><textarea id="lines" rows="7" maxlength="24000" spellcheck="false" aria-describedby="formatHelp"></textarea></div><p id="formError" role="status" class="error" hidden></p></form>
+<details id="draftTools"><summary>Back up or replace this draft</summary><p class="helper">Keep a portable copy if this browser clears local files. Opening a draft replaces what you see here.</p><div class="minor-actions"><button id="saveDraft" type="button" class="btn">Save draft</button><button id="loadDraft" type="button" class="btn">Open draft</button></div><input id="draftFile" type="file" accept=".json,application/json" hidden><button id="reset" class="textbtn" type="button">Restore the sample book</button><div id="confirmReset" hidden><p class="helper">Replace this draft with The Estuary Atlas?</p><div class="minor-actions"><button id="yesReset" class="btn">Replace draft</button><button id="noReset" class="btn">Keep mine</button></div></div></details><a class="returnlink" href="#results" id="viewPlan">View updated plan <span class="line-arrow" aria-hidden="true"></span></a></aside></div>
+<div role="status" aria-live="polite" id="announce" class="announce"></div>
+<footer class="foot"><strong>Quirestep</strong><span>Made for the space between chapters.</span><span class="end-mark" aria-hidden="true">❧</span></footer>
+</main><noscript>Enable JavaScript to calculate your reading plan. No internet connection is needed.</noscript>
+<script>/* Quirestep's deterministic reading-plan engine; no I/O or dependencies. */
+(function (root, make) {
+  const api = make();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Quirestep = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const MAX_CH=120, MAX_MEET=24, MAX_PAGES=20000, MAX_PAGE_NO=3000000, DAY=86400000;
+  class InputError extends Error {
+    constructor(field,message){ super(message); this.name='InputError'; this.field=field; }
+  }
+  const bad=(f,msg)=>{throw new InputError(f,msg);};
+  const integer=(x,lo,hi,f,msg)=>{const s=String(x).trim(); if(!/^[0-9]+$/.test(s)||+s<lo||+s>hi)bad(f,msg);return +s;};
+  function dateValue(s) {
+    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)||s<'1000-01-01'||s>'9999-12-31')bad('date','Enter a valid first meeting date (years 1000–9999).');
+    const d=new Date(s+'T00:00:00.000Z');
+    if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)bad('date','Enter a real calendar date for the first meeting.');
+    return +d;
+  }
+  function shift(s,days){
+    const t=dateValue(s)+days*DAY;
+    if(!Number.isFinite(t)||t>253402214400000)bad('date','The last meeting and the following day must fit before the end of year 9999.');
+    return new Date(t).toISOString().slice(0,10);
+  }
+  function chapters(d){
+    if(!['lengths','starts'].includes(d.mode))bad('mode','Choose either page counts or start pages.');
+    const source=String(d.lines??'');
+    if(source.length>24000)bad('lines','The chapter list is too long (24,000 characters maximum).');
+    const lines=source.split(/\r\n|\r|\n/); const parts=[];
+    for(let j=0;j<lines.length;j++){
+      const line=lines[j].trim();if(!line)continue;
+      const pos=line.lastIndexOf('|');
+      if(pos<1)bad('lines','Line '+(j+1)+': use Chapter title | number.');
+      const name=line.slice(0,pos).trim();const n=line.slice(pos+1).trim();
+      if(!name||[...name].length>120||/[\u0000-\u001F\u007F]/.test(name))bad('lines','Line '+(j+1)+': use a chapter title between 1 and 120 characters, without control characters.');
+      const value=integer(n,1,d.mode==='starts'?MAX_PAGE_NO:MAX_PAGES,'lines','Line '+(j+1)+': enter a whole number from 1 to '+(d.mode==='starts'?'3,000,000':'20,000')+'.');
+      if(d.mode==='starts'&&parts.length&&value<=parts.at(-1).value)bad('lines','Line '+(j+1)+': start pages must increase from one chapter to the next.');
+      parts.push({name,value,line:j+1});
+    }
+    if(!parts.length||parts.length>MAX_CH)bad('lines','Enter between 1 and 120 chapters, one per line.');
+    let start=d.mode==='starts'?parts[0].value:integer(d.firstPage,1,MAX_PAGE_NO,'firstPage','First printed page must be an integer from 1 to 3,000,000.');
+    const last=d.mode==='starts'?integer(d.lastPage,start,MAX_PAGE_NO,'lastPage','Last printed page must be at least the first chapter’s start and at most 3,000,000.'):0;
+    return parts.map((item,i)=>{
+      const len=d.mode==='lengths'?item.value:(i+1<parts.length?parts[i+1].value:last+1)-item.value;
+      if(len<1||len>MAX_PAGES)bad(i===parts.length-1&&d.mode==='starts'?'lastPage':'lines','Chapter on line '+item.line+' must contain 1–20,000 pages. Check the '+(i===parts.length-1?'final page.':'next start page.'));
+      const first=start,end=start+len-1;if(end>MAX_PAGE_NO)bad('firstPage','The last printed page would exceed 3,000,000.');
+      start=end+1;return {name:item.name,pages:len,first,last:end,index:i};
+    });
+  }
+  function convert(d,mode){
+    const c=chapters(d);if(!['lengths','starts'].includes(mode))bad('mode','Unknown chapter format.');
+    return {...d,mode,firstPage:String(c[0].first),lastPage:String(c.at(-1).last),lines:c.map(x=>x.name+' | '+(mode==='lengths'?x.pages:x.first)).join('\n')};
+  }
+  function layout(weights,k){
+    const n=weights.length; const prefix=[0];for(const v of weights)prefix.push(prefix.at(-1)+v); const total=prefix[n];
+    let low=Math.max(...weights,Math.ceil(total/k)),high=total;
+    const count=(ceiling)=>{let used=1,load=0;for(const v of weights){if(load+v>ceiling){used++;load=0;}load+=v;}return used;};
+    while(low<high){const mid=Math.floor((low+high)/2);if(count(mid)<=k)high=mid;else low=mid+1;}
+    const cap=low;let before=Array(n+1).fill(Infinity);before[0]=0;
+    const back=Array.from({length:k+1},()=>Array(n+1).fill(-1));
+    for(let groups=1;groups<=k;groups++){
+      const after=Array(n+1).fill(Infinity);
+      for(let end=groups;end<=n-(k-groups);end++){
+        for(let cut=end-1;cut>=groups-1;cut--){
+          const sum=prefix[end]-prefix[cut];if(sum>cap)break;
+          const score=before[cut]+(k*sum-total)**2;
+          if(score<after[end]||(Number.isFinite(score)&&score===after[end]&&cut<back[groups][end])){
+            after[end]=score;back[groups][end]=cut;
+          }
+        }
+      }
+      before=after;
+    }
+    const groups=[];let j=n; for(let g=k;g>0;g--){
+      const i=back[g][j];if(i<0)throw Error('No feasible partition.');
+      groups.unshift([i,j]);j=i;
+    }
+    return {groups,peak:cap,score:before[n],total};
+  }
+  function plan(d){
+    const title=String(d.title??'').trim();
+    if(!title||[...title].length>90||/[\u0000-\u001F\u007F]/.test(title))bad('title','Give the book a title of 1–90 characters, without control characters.');
+    const ch=chapters(d), max=Math.min(ch.length,MAX_MEET);
+    const k=integer(d.meetings,1,max,'meetings','For '+ch.length+' chapter'+(ch.length===1?'':'s')+', choose 1–'+max+' meetings. Each meeting needs a whole chapter.');
+    const cadence=integer(d.cadence,1,366,'cadence','Days between meetings must be an integer from 1 to 366.');
+    const first=String(d.date);dateValue(first);shift(first,(k-1)*cadence+1);
+    const result=layout(ch.map(x=>x.pages),k);
+    let naivePeak=0;let index=0;
+    for(let i=0;i<k;i++){const num=Math.floor(ch.length/k)+(i<ch.length%k?1:0);naivePeak=Math.max(naivePeak,ch.slice(index,index+num).reduce((s,x)=>s+x.pages,0));index+=num;}
+    const meetings=result.groups.map(([a,b],i)=>({number:i+1,date:shift(first,i*cadence),a,b,chapters:ch.slice(a,b),first:ch[a].first,last:ch[b-1].last,pages:ch[b-1].last-ch[a].first+1}));
+    return {title,ch,meetings,cadence,total:result.total,peak:result.peak,score:result.score,naivePeak,saved:naivePeak-result.peak};
+  }
+  function displayDate(date,options={}){return new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC',...options}).format(dateValue(date));}
+  function asText(p){
+    return [p.title,'Reading schedule · '+p.total+' pages · '+p.meetings.length+' meeting'+(p.meetings.length===1?'':'s'),
+      '',...p.meetings.flatMap(m=>['Meeting '+m.number+' · '+displayDate(m.date)+' · pp. '+m.first+'–'+m.last+' ('+m.pages+' pages)',...m.chapters.map(c=>'  '+c.name+' · pp. '+c.first+'–'+c.last),'']),
+      'Prepared with Quirestep. All pages are inclusive.'].join('\n')+'\n';
+  }
+  const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+  function fold(s){
+    const enc=new TextEncoder();let line='',size=0;const lines=[];
+    for(const char of s){const bytes=enc.encode(char).length;if(size+bytes>75){lines.push(line);line=' ';size=1;}line+=char;size+=bytes;}
+    lines.push(line);return lines.join('\r\n');
+  }
+  function asCalendar(p,id,stamp){
+    if(!/^[a-z0-9-]{6,64}$/i.test(id))throw Error('Missing plan ID.');
+    if(!/^\d{8}T\d{6}Z$/.test(stamp))throw Error('Invalid export timestamp.');
+    const ds=s=>s.replaceAll('-','');
+    const items=['BEGIN:VCALENDAR','PRODID:-//Quirestep//Whole Chapter Planner//EN','VERSION:2.0','CALSCALE:GREGORIAN'];
+    for(const m of p.meetings)items.push('BEGIN:VEVENT','UID:'+id+'-'+m.number+'@quirestep.invalid','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ds(m.date),
+      'DTEND;VALUE=DATE:'+ds(shift(m.date,1)),'SUMMARY:'+esc(p.title+' · meeting '+m.number),
+      'DESCRIPTION:'+esc('Read pp. '+m.first+'–'+m.last+' ('+m.pages+' pages).\n'+m.chapters.map(c=>c.name).join('\n')),'TRANSP:TRANSPARENT','END:VEVENT');
+    items.push('END:VCALENDAR');return items.map(fold).join('\r\n')+'\r\n';
+  }
+  return {InputError,chapters,convert,plan,layout,displayDate,asText,asCalendar,shift};
+});</script><script>(function(){
+  'use strict';
+  const q=window.Quirestep,$=id=>document.getElementById(id),key='quirestep.reading-desk.v1',demoLines="Soundings | 10\nThe Bell House | 12\nWhere the River Bends | 8\nA Map of Salt | 15\nThe Lantern Keeper | 10\nThe Tidal Archive | 9\nLittle Ferries | 38\nThe Drowned Road | 46\nMooring Lines | 18\nThe Last Crossing | 14\nSlack Water | 10\nA Light Inland | 10";
+  const ids=['title','meetings','cadence','date','mode','firstPage','lastPage','lines'];
+  const uid=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');};
+  function localDate(){const t=new Date();const d=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()+7));return d.toISOString().slice(0,10);}
+  const sample=()=>({id:uid(),title:'The Estuary Atlas',meetings:'4',cadence:'7',date:localDate(),mode:'lengths',firstPage:'1',lastPage:'200',lines:demoLines});
+  const el=(tag,cl,content)=>{const out=document.createElement(tag);if(cl)out.className=cl;if(content!==undefined)out.textContent=content;return out;};
+  let data=sample(),current=null, invalidField='title', storageAvailable=true,wrote=false,shownOpen=new Set(), restoreOpen=null;
+  function loadObject(obj){
+    if(!obj||obj.version!==1||!obj.settings||typeof obj.settings!=='object')throw Error('Not a Quirestep version 1 draft.');
+    const d=obj.settings,copy={};
+    for(const k of ids){if(typeof d[k]!=='string'||d[k].length>(k==='lines'?24000:k==='title'?180:24))throw Error('Invalid or missing draft field: '+k+'.');copy[k]=d[k];}
+    if(!['lengths','starts'].includes(copy.mode))throw Error('Unknown chapter format.');
+    copy.id=typeof d.id==='string'&&/^[a-z0-9-]{6,64}$/i.test(d.id)?d.id:uid();return copy;
+  }
+  let initialNotice='';
+  try{const v=localStorage.getItem(key);if(v)data=loadObject(JSON.parse(v));}catch(e){if(e.name==='SecurityError'||e.name==='QuotaExceededError')storageAvailable=false;else initialNotice='The saved draft could not be read. Showing the sample book instead.';}
+  function populate(){for(const k of ids)$(k).value=data[k];modeInfo();}
+  function modeInfo(){const starts=data.mode==='starts';$('firstBox').hidden=starts;$('lastBox').hidden=!starts;$('formatHelp').textContent=starts?'One per line: Chapter title | first printed page. Use pages from the same edition.':'One per line: Chapter title | page count. Include any interludes or blanks you want to assign.';}
+  function notify(msg){const a=$('announce');a.textContent=msg;a.classList.toggle('has-message',!!msg);}
+  function save(){try{localStorage.setItem(key,JSON.stringify({version:1,settings:data}));storageAvailable=true;wrote=true;}catch(e){storageAvailable=false;wrote=false;}}
+  function display(){
+    const prior=$('form').querySelector('[aria-invalid]');if(prior){prior.removeAttribute('aria-invalid');const original=prior.dataset.initialHelp;if(original)prior.setAttribute('aria-describedby',original);else prior.removeAttribute('aria-describedby');}
+    $('saveStatus').textContent=storageAvailable?(wrote?'Saved on this device':'Sample · not saved'):'Memory only · save a draft';
+    try{current=q.plan(data);}catch(e){
+      current=null;invalidField=e.field||'lines';const input=$(invalidField);
+      input.dataset.initialHelp=input.getAttribute('aria-describedby')||'';input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',[input.dataset.initialHelp,'formError'].filter(Boolean).join(' '));
+      $('emptyText').textContent=e.message;$('formError').textContent=e.message;$('formError').hidden=false;$('validPlan').hidden=true;$('empty').hidden=false;
+      $('results').setAttribute('aria-labelledby','emptyText');return;
+    }
+    $('validPlan').hidden=false;$('empty').hidden=true;$('formError').hidden=true;$('results').setAttribute('aria-labelledby','bookTitle');
+    const p=current, k=p.meetings.length;$('bookTitle').textContent=p.title;$('bookInfo').textContent=p.ch.length+' chapter'+(p.ch.length===1?'':'s')+'  ·  '+p.total.toLocaleString('en-US')+' pages  ·  '+k+' meeting'+(k===1?'':'s');
+    const bars=$('bars');bars.replaceChildren();const sizes=[];let point=0;
+    for(let i=0;i<k;i++){const step=Math.floor(p.ch.length/k)+(i<p.ch.length%k?1:0);sizes.push(p.ch.slice(point,point+step).reduce((s,c)=>s+c.pages,0));point+=step;}
+    const max=Math.max(1,p.peak,p.naivePeak);for(const m of p.meetings){
+      const other=sizes[m.number-1],row=el('div','barrow');row.setAttribute('role','img');row.setAttribute('aria-label','Meeting '+m.number+': balanced '+m.pages+' pages; equal chapters '+other+' pages.');
+      const tag=el('span','bar-tag','M'+String(m.number).padStart(2,'0')),field=el('span','bar-field'),a=el('i'),b=el('b'),num=el('span','bar-num',String(m.pages)+' / ');a.style.setProperty('--bar',(m.pages/max*100)+'%');b.style.setProperty('--bar',(other/max*100)+'%');field.append(a,b);num.append(el('b','',String(other)));row.append(tag,field,num);bars.append(row);
+    }
+    const legend=el('div','legend');legend.append(el('span','','Balanced pages'),el('span','','Equal chapter count'));bars.append(legend);
+    const out=$('outcome');out.replaceChildren(el('strong','',p.peak+' pages at most. '),document.createTextNode(p.saved?'The busiest meeting drops from '+p.naivePeak+' to '+p.peak+' pages versus assigning equal chapter counts.':'Dividing by chapter count already hits the lowest possible peak.'));
+    const itinerary=$('itinerary');itinerary.replaceChildren();
+    for(const m of p.meetings){
+      const det=el('details','meeting');if(shownOpen.has(m.number))det.open=true;
+      const s=el('summary'),number=el('span','num',String(m.number).padStart(2,'0'));number.setAttribute('aria-hidden','true');
+      const text=el('span'),date=el('span','dateline',q.displayDate(m.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'}));
+      const range=el('span','chapter-range',(m.b-m.a===1?'Ch. '+m.b:'Ch. '+(m.a+1)+'–'+m.b)+'  ·  pp. '+m.first+'–'+m.last);
+      text.append(date,range);const chev=el('span','chev','›');chev.setAttribute('aria-hidden','true');s.append(number,text,el('span','pill',m.pages+' pp.'),chev);
+      s.setAttribute('aria-label','Meeting '+m.number+', '+date.textContent+', '+range.textContent+', '+m.pages+' pages; chapter titles');
+      const list=el('ul','chapter-table');for(const c of m.chapters){const li=el('li');li.append(el('span','cname',c.name),el('span','cpage','pp. '+c.first+'–'+c.last));list.append(li);}det.append(s,list);
+      det.addEventListener('toggle',()=>{if(!det.isConnected||restoreOpen!==null)return;if(det.open)shownOpen.add(m.number);else shownOpen.delete(m.number);});itinerary.append(det);
+    }
+  }
+  function update(){save();modeInfo();display();}
+  for(const k of ids.filter(k=>k!=='mode'))$(k).addEventListener('input',()=>{data[k]=$(k).value;notify('');update();});
+  $('form').addEventListener('submit',e=>e.preventDefault());
+  $('mode').addEventListener('change',()=>{const v=$('mode').value;try{data=q.convert(data,v);populate();notify('Converted the list without changing the printed pages.');update();}catch(e){$('mode').value=data.mode;notify('Fix the chapter list before switching formats: '+e.message);}});
+  $('fix').onclick=e=>{e.preventDefault();$(invalidField).focus();};
+  $('jumpEditor').onclick=e=>{e.preventDefault();$('title').focus({preventScroll:true});$('editor').scrollIntoView({block:'start'});};
+  $('viewPlan').onclick=e=>{e.preventDefault();$('results').focus({preventScroll:true});$('results').scrollIntoView({block:'start'});};
+  $('newPlan').onclick=()=>{$('newConfirm').hidden=false;$('blankNo').focus();};
+  $('blankNo').onclick=()=>{$('newConfirm').hidden=true;$('newPlan').focus();};
+  $('blankYes').onclick=()=>{data={...sample(),title:'',lines:'',lastPage:''};shownOpen.clear();populate();update();$('newConfirm').hidden=true;$('title').focus();notify('New book started. Enter its title and add a chapter list.');};
+  const filename=(suffix)=>'Quirestep - '+(data.title.normalize('NFKC').replace(/[<>:"/\\|?*\u0000-\u001F]/g,'').replace(/^[. ]+|[. ]+$/g,'').slice(0,58)||'Reading plan')+' - '+suffix;
+  function download(name,text,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  $('ical').onclick=()=>{if(!current)return;const when=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');download(filename('meetings.ics'),q.asCalendar(current,data.id,when),'text/calendar;charset=utf-8');notify('Calendar file prepared. Import it as all-day meetings in your calendar app.');};
+  $('txt').onclick=()=>{if(!current)return;download(filename('reading plan.txt'),q.asText(current),'text/plain;charset=utf-8');notify('Text reading plan prepared.');};
+  function openForPrint(){if(restoreOpen!==null)return;const details=[...document.querySelectorAll('.meeting')];restoreOpen=details.map(d=>d.open);details.forEach(d=>d.open=true);}
+  function afterPrint(){if(!restoreOpen)return;const states=restoreOpen;document.querySelectorAll('.meeting').forEach((d,i)=>d.open=!!states[i]);restoreOpen=null;}
+  window.addEventListener('beforeprint',openForPrint);window.addEventListener('afterprint',afterPrint);
+  $('print').onclick=()=>{if(current){openForPrint();try{window.print();}finally{afterPrint();}}};
+  $('saveDraft').onclick=()=>{download(filename('draft.json'),JSON.stringify({version:1,settings:data},null,2)+'\n','application/json');notify('Portable draft prepared. Keep it to reopen or move the plan.');};
+  $('loadDraft').onclick=()=>$('draftFile').click();
+  $('draftFile').onchange=async()=>{const f=$('draftFile').files[0];if(!f)return;try{if(f.size>125000)throw Error('Choose a draft no larger than 125 KB.');const obj=loadObject(JSON.parse(await f.text()));data=obj;shownOpen.clear();populate();update();notify('Draft opened. '+(current?'Your reading plan is ready.':'Fix the highlighted field to generate the plan.'));}catch(e){notify('Could not open that draft. Your current book was kept. '+(e instanceof SyntaxError?'The file is not valid JSON.':e.message));}finally{$('draftFile').value='';}};
+  $('reset').onclick=()=>{$('confirmReset').hidden=false;$('noReset').focus();};
+  $('noReset').onclick=()=>{$('confirmReset').hidden=true;$('reset').focus();};
+  $('yesReset').onclick=()=>{data=sample();shownOpen.clear();populate();update();$('confirmReset').hidden=true;$('reset').focus();notify('Sample book restored.');};
+  populate();if(!initialNotice)save();display();if(initialNotice)notify(initialNotice);
+})();</script></body></html>

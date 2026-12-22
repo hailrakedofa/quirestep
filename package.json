@@ -1,0 +1,17 @@
+{
+  "name": "quirestep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline whole-chapter reading schedule and calendar maker for book clubs.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test test/engine.test.cjs",
+    "test:browser": "node test/browser.cjs",
+    "test:print": "node test/print.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}
